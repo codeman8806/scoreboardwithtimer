@@ -1,25 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Redirecting…</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Score – Scoreboard With Timer</title>
+  <meta name="robots" content="noindex" />
+  <!-- Link previews (iMessage, WhatsApp...) read these without running JS.
+       Almost every missing URL people share is a /live/<code> link. -->
+  <meta property="og:title" content="Live Score – Scoreboard With Timer" />
+  <meta property="og:description" content="Tap to follow this game live: score, period and game clock update in real time." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Scoreboard With Timer" />
   <script>
-    const path = window.location.pathname;
-    const livePrefix = "/live/";
-
-    // If URL is /live/<something>
-    if (path.startsWith(livePrefix)) {
-      const parts = path.split("/");
-      const gameId = parts[2] || "";
-      const newUrl = `/live/fallback.html?game=${encodeURIComponent(gameId)}`;
-      window.location.replace(newUrl);
-    } else {
-      // Normal unknown URLs → homepage
-      window.location.replace("/");
-    }
+    (function () {
+      var path = window.location.pathname;
+      var livePrefix = "/live/";
+      // /live/<code>  ->  the web viewer (it puts /live/<code> back in the address bar)
+      if (path.indexOf(livePrefix) === 0) {
+        var gameId = path.slice(livePrefix.length).split("/")[0] || "";
+        window.location.replace("/live/fallback.html?game=" + encodeURIComponent(gameId) + window.location.hash);
+      } else {
+        // Other unknown URLs -> homepage
+        window.location.replace("/");
+      }
+    })();
   </script>
 </head>
 <body>
-  Redirecting…
+  <p>Redirecting… <a href="/">Scoreboard With Timer</a></p>
 </body>
 </html>
