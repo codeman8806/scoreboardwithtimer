@@ -474,7 +474,7 @@
     var POLL_RUNNING_MS = 3000;   // clock running: scores change often
     var POLL_PAUSED_MS = 5000;    // clock paused
     var POLL_IDLE_MS = 60000;     // looks finished: check rarely in case it resumes
-    var STALE_RUNNING_MS = 15000; // running clock writes every second; silence = scorekeeper offline
+    var STALE_RUNNING_MS = 15000; // older apps write every second while the clock runs; silence = scorekeeper offline
     var IDLE_AFTER_MS = 3 * 60 * 60 * 1000; // paused and untouched for 3 hours = treat as final
 
     function $(id) { return document.getElementById(id); }
@@ -597,7 +597,10 @@
       return out;
     }
 
-    // ---- Clock (the app writes `seconds` every tick while running) ----
+    // ---- Clock ----
+    // Apps from 1.5.4 write `seconds` (the reading at write time) only when something changes, plus a heartbeat
+    // every `heartbeatSec` while the clock runs; this page runs the clock itself from that anchor. Older apps
+    // (no heartbeatSec) wrote `seconds` every tick, and the same anchor logic covers them too.
     function formatClock(total) {
       var safe = Math.max(0, Math.floor(total || 0));
       var h = Math.floor(safe / 3600), m = Math.floor((safe % 3600) / 60), s = safe % 60;
@@ -625,10 +628,15 @@
       var s = anchor.seconds + direction() * elapsed;
       return s < 0 ? 0 : s;
     }
+    function staleAfter() {
+      var hb = game && typeof game.heartbeatSec === 'number' && game.heartbeatSec > 0 ? game.heartbeatSec * 1000 : 0;
+      return hb ? Math.max(STALE_RUNNING_MS, hb * 2.5) : STALE_RUNNING_MS;
+    }
     function isStale(now) {
       if (!game || !game.isRunning || !anchor) return false;
       // Silence since we first saw this update, or an update that was already old when it arrived.
-      return now - anchor.at > STALE_RUNNING_MS || now - game.lastUpdate > STALE_RUNNING_MS + 60000;
+      var limit = staleAfter();
+      return now - anchor.at > limit || now - game.lastUpdate > limit + 60000;
     }
     function isFinal(now) {
       if (!game) return false;
@@ -728,7 +736,8 @@
         // First load of an update that is already a couple of seconds old.
         if (!game && next.isRunning) {
           var age = now - next.lastUpdate;
-          if (age > 0 && age < 5000) anchor.at = now - age;
+          var maxAge = typeof next.heartbeatSec === 'number' ? next.heartbeatSec * 2500 : 5000;
+          if (age > 0 && age < maxAge) anchor.at = now - age;
         }
       }
       game = next;
