@@ -617,6 +617,10 @@
     var lastScores = {};
     var everLoaded = false;
     var offline = false;
+    // This device's clock minus the server's, learned from updates seen arriving live (delays only add, so the
+    // smallest sample is the best). Until we have one, a first reading is never back-dated more than 10 s.
+    var clockSkew = null;
+    var MAX_FIRST_AGE_MS = 10000;
 
     function direction() {
       if (game && typeof game.countUp === 'boolean') return game.countUp ? 1 : -1;
@@ -637,7 +641,7 @@
       if (!game || !game.isRunning || !anchor) return false;
       // Silence since we first saw this update, or an update that was already old when it arrived.
       var limit = staleAfter();
-      return now - anchor.at > limit || now - game.lastUpdate > limit + 60000;
+      return now - anchor.at > limit || now - (clockSkew === null ? 0 : clockSkew) - game.lastUpdate > limit + 60000;
     }
     function isFinal(now) {
       if (!game) return false;
@@ -728,17 +732,24 @@
     function applyDoc(next) {
       var now = Date.now();
       var changed = !game || next.lastUpdate !== game.lastUpdate;
+      if (game && changed && typeof next.lastUpdate === 'number') {
+        var sample = now - next.lastUpdate;
+        clockSkew = clockSkew === null ? sample : Math.min(clockSkew, sample);
+      }
       if (game && changed && next.isRunning && game.isRunning && anchor) {
         var d = int(next.seconds) - anchor.seconds;
         if (d > 0) inferredDir = 1; else if (d < 0) inferredDir = -1;
       }
       if (changed || !anchor) {
         anchor = { seconds: int(next.seconds), at: now };
-        // First load of an update that is already a couple of seconds old.
-        if (!game && next.isRunning) {
-          var age = now - next.lastUpdate;
-          var maxAge = typeof next.heartbeatSec === 'number' ? next.heartbeatSec * 2500 : 5000;
-          if (age > 0 && age < maxAge) anchor.at = now - age;
+        // A running reading that was already a few seconds old when we got it (first load, or a poll that
+        // landed mid-way between writes). Never trust this device's clock far: correct by the learned skew,
+        // and without one cap the back-dating at 10 s.
+        if (next.isRunning && typeof next.lastUpdate === 'number' && (!game || clockSkew !== null)) {
+          var age = now - next.lastUpdate - (clockSkew === null ? 0 : clockSkew);
+          var maxAge = clockSkew === null ? MAX_FIRST_AGE_MS
+            : Math.max(MAX_FIRST_AGE_MS, typeof next.heartbeatSec === 'number' ? next.heartbeatSec * 2500 : 5000);
+          if (age > 0) anchor.at = now - Math.min(age, maxAge);
         }
       }
       game = next;
