@@ -475,6 +475,8 @@
     var POLL_RUNNING_MS = 3000;   // clock running: scores change often
     var POLL_PAUSED_MS = 5000;    // clock paused
     var POLL_IDLE_MS = 60000;     // looks finished: check rarely in case it resumes
+    var POLL_QUIET_MS = 15000;    // paused with no change for 2 minutes (halftime, timeouts)
+    var lastChangeAt = Date.now(); // last time the game's lastUpdate changed (fewer Firestore reads when nothing happens)
     var STALE_RUNNING_MS = 15000; // older apps write every second while the clock runs; silence = scorekeeper offline
     var IDLE_AFTER_MS = 3 * 60 * 60 * 1000; // paused and untouched for 3 hours = treat as final
 
@@ -732,6 +734,7 @@
     function applyDoc(next) {
       var now = Date.now();
       var changed = !game || next.lastUpdate !== game.lastUpdate;
+      if (changed) lastChangeAt = now;
       if (game && changed && typeof next.lastUpdate === 'number') {
         var sample = now - next.lastUpdate;
         clockSkew = clockSkew === null ? sample : Math.min(clockSkew, sample);
@@ -776,6 +779,9 @@
       if (offline || failures) return Math.min(30000, 3000 * Math.pow(2, Math.max(0, failures - 1)));
       var now = Date.now();
       if (!game || isFinal(now)) return POLL_IDLE_MS;
+      // Clock "running" but the scorekeeper's app went quiet (closed with the clock on): stop polling every 3 s.
+      if (isStale(now)) return POLL_IDLE_MS;
+      if (!game.isRunning && now - lastChangeAt > 120000) return POLL_QUIET_MS;
       return game.isRunning ? POLL_RUNNING_MS : POLL_PAUSED_MS;
     }
 
