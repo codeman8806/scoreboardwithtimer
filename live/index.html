@@ -257,6 +257,23 @@
       font-size: clamp(2.4rem, 1rem + 7vw, 8.5rem);
     }
     .clock.paused { color: var(--muted); }
+    /* Volleyball, pickleball, tennis: no clock, so the period gets the whole row. */
+    .meta.no-clock { grid-template-columns: minmax(0, 1fr); }
+    .periods-won {
+      text-align: center;
+      font-weight: 800;
+      font-size: clamp(1.4rem, 0.8rem + 3vw, 3.6rem);
+      line-height: 1.1;
+      margin: 0 0 clamp(10px, 1.6vw, 22px);
+    }
+    .periods-won .sets-detail {
+      display: block;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: clamp(0.85rem, 0.6rem + 0.8vw, 1.4rem);
+      letter-spacing: 0.02em;
+      margin-top: 4px;
+    }
 
     .note {
       text-align: center;
@@ -439,8 +456,9 @@
             <div class="score num" id="away-score" aria-label="Away score">0</div>
           </div>
         </div>
-        <div class="meta">
-          <div>
+        <p class="periods-won num" id="periods-won" hidden><span id="periods-won-text"></span><span class="sets-detail" id="periods-detail"></span></p>
+        <div class="meta" id="meta">
+          <div id="clock-block">
             <div class="meta-label" id="clock-label">Clock</div>
             <div class="clock num" id="clock">00:00</div>
           </div>
@@ -603,6 +621,12 @@
       if ('booleanValue' in v) return v.booleanValue;
       if ('timestampValue' in v) return Date.parse(v.timestampValue);
       if ('nullValue' in v) return null;
+      if ('arrayValue' in v) return (v.arrayValue.values || []).map(decode);
+      if ('mapValue' in v) {
+        var m = {}, mf = v.mapValue.fields || {};
+        for (var mk in mf) m[mk] = decode(mf[mk]);
+        return m;
+      }
       return undefined;
     }
     function decodeDoc(doc) {
@@ -614,6 +638,7 @@
     }
 
     // ---- Clock ----
+    var NO_CLOCK_SPORTS = ['volleyball', 'baseball', 'pickleball', 'cornhole', 'tennis'];
     // Apps from 1.5.4 write `seconds` (the reading at write time) only when something changes, plus a heartbeat
     // every `heartbeatSec` while the clock runs; this page runs the clock itself from that anchor. Older apps
     // (no heartbeatSec) wrote `seconds` every tick, and the same anchor logic covers them too.
@@ -713,6 +738,21 @@
       $('period-label').textContent = periodLabel;
       $('period').textContent = periodText;
 
+      // Set/game sports (newer app versions send periods won): the big numbers are this set; "Sets 1–0" is the match.
+      var hasSets = typeof game.homePeriodsWon === 'number' && typeof game.awayPeriodsWon === 'number';
+      $('periods-won').hidden = !hasSets;
+      if (hasSets) {
+        $('periods-won-text').textContent = periodLabel + 's ' + int(game.homePeriodsWon) + '–' + int(game.awayPeriodsWon);
+        var done = Array.isArray(game.periodScores) ? game.periodScores.slice(0, Math.max(0, int(game.period) - 1)) : [];
+        $('periods-detail').textContent = done.filter(function (p) { return p && typeof p === 'object'; })
+          .map(function (p) { return int(p.home) + '–' + int(p.away); }).join(' · ');
+      }
+
+      // No game clock: newer apps send noClock; older ones only the sport.
+      var noClock = game.noClock === true || NO_CLOCK_SPORTS.indexOf(game.sport) !== -1;
+      $('clock-block').hidden = noClock;
+      $('meta').classList.toggle('no-clock', noClock);
+
       var stale = isStale(now);
       var final = isFinal(now);
       var running = game.isRunning && !stale && !final;
@@ -735,6 +775,9 @@
         note = "The scorekeeper's phone stopped sending updates. The score will refresh when it reconnects.";
       } else if (running) {
         pill.classList.add('live'); status = 'Live';
+      } else if (noClock) {
+        pill.classList.add('live'); status = 'Live';
+        note = 'Updated ' + ago(now - game.lastUpdate) + '.';
       } else {
         pill.classList.add('live'); status = 'Live · clock paused';
         note = 'Updated ' + ago(now - game.lastUpdate) + '.';
