@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<!-- GENERATED from live/fallback.html by scripts/build-live-index.py. Do not edit; edit fallback.html and rerun. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Watch a Live Game – Scoreboard With Timer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Follow this game live: score, period and game clock update in real time. Run your own scoreboard free with Scoreboard With Timer." />
+  <link rel="canonical" href="https://scoreboardwithtimer.com/live/" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#060912" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="Watch a Live Game – Scoreboard With Timer" />
+  <meta property="og:description" content="Follow this game live: score, period and clock update in real time." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Scoreboard With Timer" />
+  <meta property="og:url" content="https://scoreboardwithtimer.com/live/" />
+  <meta property="og:image" content="https://scoreboardwithtimer.com/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Live score link: Eagles 52, Tigers 49, clock 01:31, quarter 4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Watch a Live Game – Scoreboard With Timer" />
+  <meta name="twitter:description" content="Enter a game code to follow the score, period and game clock live in your browser." />
+  <meta name="twitter:image" content="https://scoreboardwithtimer.com/assets/og-image.jpg" />
+
+  <!-- Google Analytics 4: "GameTally" web stream in the Scoreboard With Timer
+       GA4 property (508161143). Skipped on localhost so testing doesn't count. -->
+  <script>
+    (function () {
+      var GA_ID = 'G-2MCCWVDBV3';
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      var h = location.hostname;
+      if (!/(^|\.)scoreboardwithtimer\.com$/.test(h)) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+      // Consent mode: EEA/UK/Switzerland default to denied (cookieless, no banner); everywhere else unchanged.
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+      gtag('consent', 'default', { analytics_storage: 'granted' });
+      gtag('js', new Date());
+      try{var tq=location.search.match(/[?&]tester=([01])/);if(tq){localStorage.setItem('tester',tq[1]);alert(tq[1]==='1'?'Tester mode on: this browser will not be counted in analytics.':'Tester mode off: this browser is counted again.')}if(localStorage.getItem('tester')==='1'){window['ga-disable-G-J015CDHG00']=true;window['ga-disable-G-JTLDP7FMGV']=true;window['ga-disable-G-2MCCWVDBV3']=true}}catch(e){}
+      gtag('config', GA_ID, { page_title: 'Live viewer', page_path: '/live/' });
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef1f7;
+      --text: #0b1020;
+      --muted: #5b6478;
+      --border: #d9deea;
+      --accent: #ff7a00;
+      --accent-text: #1a0d00;
+      --live: #0a9d63;
+      --warn: #b45309;
+      --bar-bg: rgba(255, 255, 255, 0.94);
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #060912;
+        --surface: #0f1424;
+        --surface-2: #161c30;
+        --text: #f5f7fc;
+        --muted: #9aa3b8;
+        --border: #242c44;
+        --accent: #ff8a1f;
+        --accent-text: #160a00;
+        --live: #2ee59d;
+        --warn: #fbbf24;
+        --bar-bg: rgba(10, 14, 26, 0.94);
+        --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #060912;
+      --surface: #0f1424;
+      --surface-2: #161c30;
+      --text: #f5f7fc;
+      --muted: #9aa3b8;
+      --border: #242c44;
+      --accent: #ff8a1f;
+      --accent-text: #160a00;
+      --live: #2ee59d;
+      --warn: #fbbf24;
+      --bar-bg: rgba(10, 14, 26, 0.94);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    a { color: inherit; }
+    .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+    .icon-btn:focus-visible, .cta:focus-visible, .store:focus-visible, input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-height: 28px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .pill.live { color: var(--live); }
+    .pill.live .dot { animation: pulse 1.6s ease-in-out infinite; }
+    .pill.warn { color: var(--warn); }
+    @keyframes pulse { 50% { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) { .pill.live .dot { animation: none; } }
+
+    h1.title {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(1.2rem, 1rem + 1.6vw, 2.6rem);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .board {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: clamp(16px, 3vw, 40px);
+      display: grid;
+      gap: clamp(16px, 3vw, 36px);
+    }
+    .teams {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(12px, 3vw, 48px);
+    }
+    .team { text-align: center; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; } /* scores line up when one name wraps */
+    .team-name {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: clamp(1rem, 0.7rem + 2.2vw, 3.2rem);
+      overflow-wrap: anywhere;
+      line-height: 1.15;
+      margin: 0 0 8px;
+    }
+    .swatch {
+      display: block;
+      width: min(120px, 50%);
+      height: 6px;
+      margin: 0 auto clamp(8px, 1.5vw, 20px);
+      border-radius: 3px;
+      background: var(--border);
+      box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.35);
+    }
+    .score {
+      font-weight: 800;
+      line-height: 1;
+      font-size: clamp(4.5rem, 2rem + 14vw, 17rem);
+      letter-spacing: -0.02em;
+    }
+    .score.bump { animation: bump 0.6s ease-out; }
+    @keyframes bump { 0% { color: var(--accent); transform: scale(1.06); } 100% { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .score.bump { animation: none; } }
+
+    .meta {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(12px, 3vw, 48px);
+      padding-top: clamp(12px, 2vw, 28px);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .meta-label {
+      color: var(--muted);
+      font-size: clamp(0.75rem, 0.6rem + 0.6vw, 1.3rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .clock, .period {
+      font-weight: 800;
+      line-height: 1;
+      font-size: clamp(2.4rem, 1rem + 7vw, 8.5rem);
+    }
+    .clock.paused { color: var(--muted); }
+
+    .note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+      min-height: 1.3em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .cta {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+    .cta.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Empty, loading, error states */
+    .state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 32px 20px;
+      text-align: center;
+      max-width: 560px;
+      margin: 24px auto 0;
+      width: 100%;
+    }
+    .state h2 { margin: 0 0 8px; font-size: 1.4rem; }
+    .state p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
+    .spinner {
+      width: 40px; height: 40px; margin: 0 auto 16px;
+      border-radius: 50%;
+      border: 4px solid var(--border);
+      border-top-color: var(--accent);
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .code-form { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .code-form input {
+      font: inherit;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      width: min(240px, 100%);
+    }
+    [hidden] { display: none !important; }
+
+    /* Sticky install bar */
+    .install {
+      position: sticky;
+      bottom: 0;
+      z-index: 10;
+      background: var(--bar-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    .install-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .install-copy { min-width: 0; flex: 1 1 220px; }
+    .install-copy strong { display: block; font-size: 1rem; }
+    .install-copy span { color: var(--muted); font-size: 0.85rem; }
+    .stores { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .store { display: inline-block; line-height: 0; border-radius: 8px; }
+    .store img { height: 44px; width: auto; display: block; }
+    .store.play img { height: 64px; margin: -10px -10px; } /* Google's badge PNG has built-in padding */
+    .install-close {
+      appearance: none; border: none; background: none; color: var(--muted);
+      font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 4px 6px;
+    }
+
+    footer.foot {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0 16px 16px;
+    }
+    footer.foot a { color: var(--muted); }
+
+    /* Wide screens and TVs: use the height, hide chrome noise */
+    @media (min-width: 1100px) and (min-aspect-ratio: 4/3) {
+      main { justify-content: center; }
+      .score { font-size: clamp(8rem, 18vh, 22rem); }
+      .clock, .period { font-size: clamp(4rem, 10vh, 11rem); }
+    }
+    /* Phone held sideways: shrink so the whole board fits */
+    @media (max-height: 500px) and (orientation: landscape) {
+      header.top { padding-top: 6px; padding-bottom: 6px; }
+      .status-row { display: none; }
+      h1.title { font-size: 1rem; margin-top: 0 !important; }
+      .board { padding: 10px 20px; gap: 8px; margin-top: 6px !important; }
+      .team-name { font-size: 6vh; margin-bottom: 6px; }
+      .swatch { height: 4px; margin-bottom: 4px; }
+      .score { font-size: 24vh; }
+      .meta { padding-top: 6px; }
+      .meta-label { font-size: 3.2vh; }
+      .clock, .period { font-size: 12vh; }
+      .install { position: static; } /* don't cover the board; it's below the fold */
+    }
+    @media (max-width: 700px) { #fs-btn { display: none; } }
+    :fullscreen .install, :fullscreen header.top .brand, :fullscreen footer.foot { display: none; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Scoreboard With Timer</a>
+    <div class="top-actions">
+      <button class="icon-btn" id="share-btn" type="button" hidden>Share</button>
+      <button class="icon-btn" id="fs-btn" type="button" hidden>Full screen</button>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch light or dark theme">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Loading -->
+    <section class="state" id="state-loading" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>Loading live game…</h2>
+      <p id="loading-code"></p>
+    </section>
+
+    <!-- No code / not found / error -->
+    <section class="state" id="state-message" hidden aria-live="polite">
+      <h2 id="msg-title">Watch a live game</h2>
+      <p id="msg-body">Enter the game code from the scorekeeper's link.</p>
+      <form class="code-form" id="code-form">
+        <input id="code-input" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="GAME CODE" aria-label="Game code" />
+        <button class="cta" type="submit">Watch</button>
+      </form>
+    </section>
+
+    <!-- Scoreboard -->
+    <section id="state-game" hidden>
+      <div class="status-row">
+        <span class="pill" id="status-pill"><span class="dot" aria-hidden="true"></span><span id="status-text">Live</span></span>
+      </div>
+      <h1 class="title" id="game-title" style="margin-top:10px"></h1>
+      <div class="board" style="margin-top:14px" aria-live="polite">
+        <div class="teams">
+          <div class="team">
+            <p class="team-name" id="home-name">Home</p>
+            <span class="swatch" id="home-swatch" aria-hidden="true"></span>
+            <div class="score num" id="home-score" aria-label="Home score">0</div>
+          </div>
+          <div class="team">
+            <p class="team-name" id="away-name">Away</p>
+            <span class="swatch" id="away-swatch" aria-hidden="true"></span>
+            <div class="score num" id="away-score" aria-label="Away score">0</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div>
+            <div class="meta-label" id="clock-label">Clock</div>
+            <div class="clock num" id="clock">00:00</div>
+          </div>
+          <div>
+            <div class="meta-label" id="period-label">Period</div>
+            <div class="period num" id="period">1</div>
+          </div>
+        </div>
+      </div>
+      <p class="note" id="note" style="margin-top:12px"></p>
+      <div class="actions" style="margin-top:8px">
+        <a class="cta secondary" id="open-app" href="#">Open in the app</a>
+      </div>
+    </section>
+  </main>
+
+  <aside class="install" id="install" aria-label="Get the app">
+    <div class="install-inner">
+      <div class="install-copy">
+        <strong>Run your own scoreboard, free</strong>
+        <span>Game clock, any sport, and a live link like this one.</span>
+      </div>
+      <div class="stores">
+        <a class="store ios" id="store-ios" href="https://apps.apple.com/app/scoreboard-with-timer/id6755154699" target="_blank" rel="noopener">
+          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="132" height="44" />
+        </a>
+        <a class="store play" id="store-play" href="https://play.google.com/store/apps/details?id=com.codeman8806.scoreboardwithtimer&amp;referrer=utm_source%3Dscoreboardwithtimer.com%26utm_medium%3Dlive_viewer%26utm_campaign%3Dlive_share" target="_blank" rel="noopener">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="166" height="64" />
+        </a>
+        <button class="install-close" id="install-close" type="button" aria-label="Hide">×</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="foot">
+    <a href="/">scoreboardwithtimer.com</a> · <a href="/privacy/">Privacy</a>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var PROJECT = 'gametally-8a9e6';
+    var DOC_URL = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents/liveGames/';
+    var POLL_RUNNING_MS = 3000;   // clock running: scores change often
+    var POLL_PAUSED_MS = 5000;    // clock paused
+    var POLL_IDLE_MS = 60000;     // looks finished: check rarely in case it resumes
+    var POLL_QUIET_MS = 15000;    // paused with no change for 2 minutes (halftime, timeouts)
+    var lastChangeAt = Date.now(); // last time the game's lastUpdate changed (fewer Firestore reads when nothing happens)
+    var STALE_RUNNING_MS = 15000; // older apps write every second while the clock runs; silence = scorekeeper offline
+    var IDLE_AFTER_MS = 3 * 60 * 60 * 1000; // paused and untouched for 3 hours = treat as final
+
+    function $(id) { return document.getElementById(id); }
+    function track(name, params) {
+      try { window.gtag && window.gtag('event', name, params || {}); } catch (e) {}
+    }
+    function store(key, value) {
+      try {
+        if (value === undefined) return localStorage.getItem(key);
+        localStorage.setItem(key, value);
+      } catch (e) { return null; }
+    }
+
+    // ---- Theme toggle (system default; remembered per browser) ----
+    var root = document.documentElement;
+    var savedTheme = store('sbt_theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') root.setAttribute('data-theme', savedTheme);
+    $('theme-btn').addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme')
+        ? root.getAttribute('data-theme') === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      store('sbt_theme', next);
+    });
+
+    // ---- Install bar: pick the store for this device ----
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/.test(ua);
+    if (isIOS) $('store-play').hidden = true;
+    if (isAndroid) $('store-ios').hidden = true;
+    $('store-ios').addEventListener('click', function () { track('install_click', { store: 'app_store', source: 'live_viewer' }); });
+    $('store-play').addEventListener('click', function () { track('install_click', { store: 'google_play', source: 'live_viewer' }); });
+    try { if (sessionStorage.getItem('sbt_install_hidden') === '1') $('install').hidden = true; } catch (e) {}
+    $('install-close').addEventListener('click', function () {
+      $('install').hidden = true;
+      try { sessionStorage.setItem('sbt_install_hidden', '1'); } catch (e) {}
+      track('install_bar_close', { source: 'live_viewer' });
+    });
+
+    // ---- Game code: ?game=<id> (from 404.html) or /live/<id> ----
+    function readGameId() {
+      var id = new URLSearchParams(location.search).get('game') || '';
+      if (!id) {
+        var m = location.pathname.match(/^\/live\/([^\/]+)/);
+        if (m && !/\.html?$/i.test(m[1])) id = decodeURIComponent(m[1]);
+      }
+      id = id.trim().toUpperCase();
+      return /^[A-Z0-9_-]{4,40}$/.test(id) ? id : '';
+    }
+    var gameId = readGameId();
+
+    // Show the pretty share link in the address bar (no navigation happens).
+    if (gameId && history.replaceState && location.pathname !== '/live/' + gameId) {
+      try { history.replaceState(null, '', '/live/' + gameId + location.hash); } catch (e) {}
+    }
+
+    $('code-form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var v = $('code-input').value.trim().toUpperCase().replace(/^.*\/LIVE\//, '').replace(/[^A-Z0-9_-]/g, '');
+      if (v) location.href = '/live/fallback.html?game=' + encodeURIComponent(v);
+    });
+
+    function show(which) {
+      $('state-loading').hidden = which !== 'loading';
+      $('state-message').hidden = which !== 'message';
+      $('state-game').hidden = which !== 'game';
+      $('share-btn').hidden = which !== 'game' || !gameId;
+      $('fs-btn').hidden = which !== 'game' || !document.fullscreenEnabled;
+    }
+    function showMessage(title, body, showForm) {
+      $('msg-title').textContent = title;
+      $('msg-body').textContent = body;
+      $('code-form').hidden = !showForm;
+      show('message');
+    }
+
+    if (!gameId) {
+      showMessage('Watch a live game', "Enter the game code from the scorekeeper's link.", true);
+      track('live_view_no_code');
+      return;
+    }
+    $('loading-code').textContent = 'Game code ' + gameId;
+
+    // ---- Open in the app / share / full screen ----
+    var appUrl = 'scoreboardwithtimer://live/' + encodeURIComponent(gameId);
+    var shareUrl = 'https://scoreboardwithtimer.com/live/' + gameId;
+    $('open-app').href = appUrl;
+    $('open-app').addEventListener('click', function () { track('open_app_click', { source: 'live_viewer' }); });
+    $('share-btn').addEventListener('click', function () {
+      track('live_viewer_share', { method: navigator.share ? 'native' : 'copy' });
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: shareUrl }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl).then(function () { flashNote('Link copied'); }, function () {});
+      }
+    });
+    $('fs-btn').addEventListener('click', function () {
+      if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+      else document.documentElement.requestFullscreen().catch(function () {});
+    });
+
+    // ---- Firestore REST decoding ----
+    function decode(v) {
+      if (!v) return undefined;
+      if ('stringValue' in v) return v.stringValue;
+      if ('integerValue' in v) return Number(v.integerValue);
+      if ('doubleValue' in v) return Number(v.doubleValue);
+      if ('booleanValue' in v) return v.booleanValue;
+      if ('timestampValue' in v) return Date.parse(v.timestampValue);
+      if ('nullValue' in v) return null;
+      return undefined;
+    }
+    function decodeDoc(doc) {
+      var out = {};
+      var f = doc.fields || {};
+      for (var k in f) out[k] = decode(f[k]);
+      if (typeof out.lastUpdate !== 'number') out.lastUpdate = Date.parse(doc.updateTime) || 0;
+      return out;
+    }
+
+    // ---- Clock ----
+    // Apps from 1.5.4 write `seconds` (the reading at write time) only when something changes, plus a heartbeat
+    // every `heartbeatSec` while the clock runs; this page runs the clock itself from that anchor. Older apps
+    // (no heartbeatSec) wrote `seconds` every tick, and the same anchor logic covers them too.
+    function formatClock(total) {
+      var safe = Math.max(0, Math.floor(total || 0));
+      var h = Math.floor(safe / 3600), m = Math.floor((safe % 3600) / 60), s = safe % 60;
+      var mmss = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      return h > 0 ? h + ':' + mmss : mmss;
+    }
+    function safeColor(c) { return typeof c === 'string' && /^#[0-9a-f]{3,8}$/i.test(c) ? c : ''; }
+    function int(n) { return typeof n === 'number' && isFinite(n) ? Math.max(0, Math.round(n)) : 0; }
+
+    var game = null;          // latest decoded doc
+    var anchor = null;        // { seconds, at: local ms when this lastUpdate was first seen, lastUpdate }
+    var inferredDir = 0;      // +1 / -1 from consecutive snapshots (older app versions don't send countUp)
+    var lastScores = {};
+    var everLoaded = false;
+    var offline = false;
+    // This device's clock minus the server's, learned from updates seen arriving live (delays only add, so the
+    // smallest sample is the best). Until we have one, a first reading is never back-dated more than 10 s.
+    var clockSkew = null;
+    var MAX_FIRST_AGE_MS = 10000;
+
+    function direction() {
+      if (game && typeof game.countUp === 'boolean') return game.countUp ? 1 : -1;
+      return inferredDir || -1;
+    }
+    function liveSeconds(now) {
+      if (!game) return 0;
+      if (!game.isRunning || !anchor || isStale(now)) return int(game.seconds);
+      var elapsed = Math.floor((now - anchor.at) / 1000);
+      var s = anchor.seconds + direction() * elapsed;
+      return s < 0 ? 0 : s;
+    }
+    function staleAfter() {
+      var hb = game && typeof game.heartbeatSec === 'number' && game.heartbeatSec > 0 ? game.heartbeatSec * 1000 : 0;
+      return hb ? Math.max(STALE_RUNNING_MS, hb * 2.5) : STALE_RUNNING_MS;
+    }
+    function isStale(now) {
+      if (!game || !game.isRunning || !anchor) return false;
+      // Silence since we first saw this update, or an update that was already old when it arrived.
+      var limit = staleAfter();
+      return now - anchor.at > limit || now - (clockSkew === null ? 0 : clockSkew) - game.lastUpdate > limit + 60000;
+    }
+    function isFinal(now) {
+      if (!game) return false;
+      if (game.ended === true) return true;
+      return !game.isRunning && now - game.lastUpdate > IDLE_AFTER_MS;
+    }
+
+    function ago(ms) {
+      var m = Math.round(ms / 60000);
+      if (m < 1) return 'just now';
+      if (m < 60) return m + ' min ago';
+      var h = Math.round(m / 60);
+      if (h < 48) return h + (h === 1 ? ' hour ago' : ' hours ago');
+      var d = Math.round(h / 24);
+      return d + ' days ago';
+    }
+
+    var noteFlash = 0;
+    function flashNote(text) {
+      noteFlash = Date.now() + 2500;
+      $('note').textContent = text;
+    }
+
+    function setScore(el, key, value) {
+      var v = String(int(value));
+      if (el.textContent !== v) {
+        el.textContent = v;
+        if (lastScores[key] !== undefined) {
+          el.classList.remove('bump');
+          void el.offsetWidth;
+          el.classList.add('bump');
+        }
+        lastScores[key] = v;
+      }
+    }
+
+    function render() {
+      if (!game) return;
+      var now = Date.now();
+      var homeName = (game.homeTeam || 'Home').toString().slice(0, 40);
+      var awayName = (game.awayTeam || 'Away').toString().slice(0, 40);
+      $('game-title').textContent = (game.gameTitle || 'Live Game').toString().slice(0, 80);
+      $('home-name').textContent = homeName;
+      $('away-name').textContent = awayName;
+      $('home-score').setAttribute('aria-label', homeName + ' score');
+      $('away-score').setAttribute('aria-label', awayName + ' score');
+      $('home-swatch').style.background = safeColor(game.homeColor) || '';
+      $('away-swatch').style.background = safeColor(game.awayColor) || '';
+      setScore($('home-score'), 'home', game.homeScore);
+      setScore($('away-score'), 'away', game.awayScore);
+
+      var periodLabel = typeof game.periodLabel === 'string' && game.periodLabel ? game.periodLabel : 'Period';
+      var periodText = typeof game.periodText === 'string' && game.periodText ? game.periodText : String(int(game.period) || 1);
+      $('period-label').textContent = periodLabel;
+      $('period').textContent = periodText;
+
+      var stale = isStale(now);
+      var final = isFinal(now);
+      var running = game.isRunning && !stale && !final;
+      $('clock').textContent = formatClock(liveSeconds(now));
+      $('clock').classList.toggle('paused', !running);
+      $('clock-label').textContent = running ? 'Clock' : (final ? 'Clock' : 'Clock · paused');
+
+      var pill = $('status-pill');
+      pill.classList.remove('live', 'warn');
+      var status, note = '';
+      if (offline) {
+        pill.classList.add('warn');
+        status = navigator.onLine === false ? 'Offline' : 'Reconnecting';
+        note = 'Showing the last score we received. Reconnecting…';
+      } else if (final) {
+        status = 'Final';
+        note = 'This game is no longer being updated. Last update ' + ago(now - game.lastUpdate) + '.';
+      } else if (stale) {
+        pill.classList.add('warn'); status = 'Waiting for scorekeeper';
+        note = "The scorekeeper's phone stopped sending updates. The score will refresh when it reconnects.";
+      } else if (running) {
+        pill.classList.add('live'); status = 'Live';
+      } else {
+        pill.classList.add('live'); status = 'Live · clock paused';
+        note = 'Updated ' + ago(now - game.lastUpdate) + '.';
+      }
+      $('status-text').textContent = status;
+      if (now > noteFlash) $('note').textContent = note;
+      document.title = homeName + ' ' + int(game.homeScore) + ' – ' + int(game.awayScore) + ' ' + awayName + ' · Live';
+    }
+
+    function applyDoc(next) {
+      var now = Date.now();
+      var changed = !game || next.lastUpdate !== game.lastUpdate;
+      if (changed) lastChangeAt = now;
+      if (game && changed && typeof next.lastUpdate === 'number') {
+        var sample = now - next.lastUpdate;
+        clockSkew = clockSkew === null ? sample : Math.min(clockSkew, sample);
+      }
+      if (game && changed && next.isRunning && game.isRunning && anchor) {
+        var d = int(next.seconds) - anchor.seconds;
+        if (d > 0) inferredDir = 1; else if (d < 0) inferredDir = -1;
+      }
+      if (changed || !anchor) {
+        anchor = { seconds: int(next.seconds), at: now };
+        // A running reading that was already a few seconds old when we got it (first load, or a poll that
+        // landed mid-way between writes). Never trust this device's clock far: correct by the learned skew,
+        // and without one cap the back-dating at 10 s.
+        if (next.isRunning && typeof next.lastUpdate === 'number' && (!game || clockSkew !== null)) {
+          var age = now - next.lastUpdate - (clockSkew === null ? 0 : clockSkew);
+          var maxAge = clockSkew === null ? MAX_FIRST_AGE_MS
+            : Math.max(MAX_FIRST_AGE_MS, typeof next.heartbeatSec === 'number' ? next.heartbeatSec * 2500 : 5000);
+          if (age > 0) anchor.at = now - Math.min(age, maxAge);
+        }
+      }
+      game = next;
+      if (!everLoaded) {
+        everLoaded = true;
+        track('live_view', { game_state: isFinal(now) ? 'final' : (next.isRunning ? 'running' : 'paused') });
+        requestWakeLock();
+      }
+      show('game');
+      render();
+    }
+
+    // ---- Polling ----
+    var timer = null;
+    var inFlight = false;
+    var failures = 0;
+
+    function schedule(ms) {
+      clearTimeout(timer);
+      if (document.hidden) return; // resume on visibilitychange
+      timer = setTimeout(poll, ms);
+    }
+    function nextDelay() {
+      if (offline || failures) return Math.min(30000, 3000 * Math.pow(2, Math.max(0, failures - 1)));
+      var now = Date.now();
+      if (!game || isFinal(now)) return POLL_IDLE_MS;
+      // Clock "running" but the scorekeeper's app went quiet (closed with the clock on): stop polling every 3 s.
+      if (isStale(now)) return POLL_IDLE_MS;
+      if (!game.isRunning && now - lastChangeAt > 120000) return POLL_QUIET_MS;
+      return game.isRunning ? POLL_RUNNING_MS : POLL_PAUSED_MS;
+    }
+
+    function poll() {
+      if (inFlight) return;
+      inFlight = true;
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var killer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+      fetch(DOC_URL + encodeURIComponent(gameId), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+        .then(function (res) {
+          if (res.status === 404) return { notFound: true };
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          offline = false;
+          failures = 0;
+          if (data.notFound) {
+            if (game) { // deleted while watching
+              game.ended = true; render(); return;
+            }
+            showMessage('Game not found',
+              'No live game uses the code ' + gameId + '. Check the link with the scorekeeper. Codes are case-insensitive.', true);
+            $('code-input').value = gameId;
+            track('live_view_not_found');
+            return 'stop';
+          }
+          applyDoc(decodeDoc(data));
+        })
+        .catch(function () {
+          failures += 1;
+          offline = true;
+          if (game) render();
+          else showMessage("Can't reach the scoreboard",
+            navigator.onLine === false ? 'You appear to be offline. We will keep trying.' : 'The live score service did not answer. Retrying…', false);
+        })
+        .then(function (result) {
+          clearTimeout(killer);
+          inFlight = false;
+          if (result !== 'stop') schedule(nextDelay());
+        });
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) { poll(); requestWakeLock(); }
+      else clearTimeout(timer);
+    });
+    window.addEventListener('online', function () { failures = 0; poll(); });
+    window.addEventListener('offline', function () { offline = true; render(); });
+
+    // Smooth clock between polls.
+    setInterval(render, 250);
+
+    // Keep phones and tablets awake while watching (where supported).
+    var wakeLock = null;
+    function requestWakeLock() {
+      if (!everLoaded || !('wakeLock' in navigator) || document.hidden || wakeLock) return;
+      navigator.wakeLock.request('screen').then(function (lock) {
+        wakeLock = lock;
+        lock.addEventListener('release', function () { wakeLock = null; });
+      }).catch(function () {});
+    }
+
+    show('loading');
+    poll();
+  })();
+  </script>
+</body>
+</html>
