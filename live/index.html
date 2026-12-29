@@ -407,7 +407,8 @@
     }
     @media (max-width: 700px) { #fs-btn { display: none; } }
     :fullscreen .install, :fullscreen header.top .brand, :fullscreen footer.foot { display: none; }
-  </style>
+      .team-stats { margin: 4px 0 0; font-size: 13px; font-weight: 800; letter-spacing: .06em; opacity: .8; }
+</style>
 </head>
 <body>
   <header class="top">
@@ -449,11 +450,13 @@
             <p class="team-name" id="home-name">Home</p>
             <span class="swatch" id="home-swatch" aria-hidden="true"></span>
             <div class="score num" id="home-score" aria-label="Home score">0</div>
+            <p class="team-stats num" id="home-stats" hidden></p>
           </div>
           <div class="team">
             <p class="team-name" id="away-name">Away</p>
             <span class="swatch" id="away-swatch" aria-hidden="true"></span>
             <div class="score num" id="away-score" aria-label="Away score">0</div>
+            <p class="team-stats num" id="away-stats" hidden></p>
           </div>
         </div>
         <p class="periods-won num" id="periods-won" hidden><span id="periods-won-text"></span><span class="sets-detail" id="periods-detail"></span></p>
@@ -732,6 +735,14 @@
       $('away-swatch').style.background = safeColor(game.awayColor) || '';
       setScore($('home-score'), 'home', game.homeScore);
       setScore($('away-score'), 'away', game.awayScore);
+      // Team fouls / timeouts / bonus (Scoreboard Pro, app 1.5.7+). Plain text only.
+      ['home', 'away'].forEach(function (t) {
+        var line = typeof game[t + 'Stats'] === 'string' ? game[t + 'Stats'].slice(0, 60) : '';
+        var bonus = game[t + 'Bonus'] === 'double' ? 'DOUBLE BONUS' : (game[t + 'Bonus'] ? 'BONUS' : '');
+        var el = $(t + '-stats');
+        el.textContent = line + (line && bonus ? ' · ' : '') + bonus;
+        el.hidden = !line && !bonus;
+      });
 
       var periodLabel = typeof game.periodLabel === 'string' && game.periodLabel ? game.periodLabel : 'Period';
       var periodText = typeof game.periodText === 'string' && game.periodText ? game.periodText : String(int(game.period) || 1);
